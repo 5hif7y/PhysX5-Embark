@@ -47,7 +47,7 @@ Foundation::Foundation(PxErrorCallback& errc, PxAllocatorCallback& alloc)
 #else
     mReportAllocationNames(false),
 #endif
-    mErrorMask(~0)
+    mErrorMask(~0u)	// 5hif7y mirror: same value; avoids C4245 (fatal under /WX) on x86
 , mErrorMutex("Foundation::mErrorMutex")
 , mTempAllocMutex("Foundation::mTempAllocMutex")
 , mRefCount(0)
